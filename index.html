@@ -1,0 +1,1013 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Anand Sa Dalabanjan - Freelance Full Stack Developer Portfolio">
+<title>Anand Sa Dalabanjan | Developer Portfolio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --bg: #080b14;
+  --card: #111827;
+  --blue: #38bdf8;
+  --purple: #818cf8;
+  --white: #f8fafc;
+  --muted: #a1aabd;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+a { text-decoration: none; color: inherit; }
+
+button { font-family: inherit; }
+
+.container {
+  width: 88%;
+  max-width: 1150px;
+  margin: auto;
+}
+
+/* BACKGROUND */
+
+.background {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  filter: blur(130px);
+  opacity: .18;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.glow1 {
+  background: #0284c7;
+  top: 5%;
+  left: -150px;
+}
+
+.glow2 {
+  background: #6366f1;
+  right: -150px;
+  top: 50%;
+}
+
+/* NAVBAR */
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(8,11,20,.85);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.navbar {
+  height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--blue);
+}
+
+.logo span { color: white; }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-size: 13px;
+  color: #cbd5e1;
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--blue); }
+
+.hire {
+  padding: 11px 20px;
+  border-radius: 30px;
+  background: linear-gradient(90deg,#0ea5e9,#6366f1);
+  color: white !important;
+}
+
+.menu {
+  display: none;
+  background: transparent;
+  color: white;
+  border: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding-top: 90px;
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  align-items: center;
+  gap: 50px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 15px;
+  border: 1px solid #334155;
+  border-radius: 30px;
+  color: #bae6fd;
+  font-size: 12px;
+  background: rgba(14,165,233,.08);
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.hero h1 {
+  font-size: clamp(38px,6vw,68px);
+  line-height: 1.12;
+  margin: 24px 0 12px;
+  letter-spacing: -2px;
+}
+
+.gradient {
+  background: linear-gradient(90deg,#38bdf8,#818cf8);
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.role {
+  font-size: 21px;
+  font-weight: 600;
+  color: #cbd5e1;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.9;
+  margin: 22px 0;
+  max-width: 580px;
+  font-size: 14px;
+}
+
+.buttons {
+  display: flex;
+  gap: 13px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 13px 23px;
+  border-radius: 9px;
+  display: inline-block;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .3s;
+  cursor: pointer;
+}
+
+.primary {
+  background: linear-gradient(90deg,#0ea5e9,#6366f1);
+  color: white;
+}
+
+.secondary {
+  border: 1px solid #475569;
+  color: white;
+}
+
+.btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px #0ea5e933;
+}
+
+/* PROFILE IMAGE */
+
+.photo-area {
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.photo-ring {
+  width: min(340px,75vw);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  padding: 7px;
+  background: linear-gradient(135deg,#38bdf8,#6366f1,#a855f7);
+  box-shadow: 0 0 55px #0ea5e944;
+}
+
+.photo-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 50%;
+  border: 5px solid var(--bg);
+}
+
+.photo-label {
+  position: absolute;
+  bottom: 20px;
+  right: 0;
+  background: #111827;
+  padding: 12px 17px;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  font-size: 12px;
+  color: var(--blue);
+}
+
+/* COMMON SECTIONS */
+
+section:not(.hero) {
+  padding: 95px 0;
+  scroll-margin-top: 65px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-title h2 {
+  font-size: 35px;
+  margin-bottom: 10px;
+}
+
+.section-title p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.section-title span { color: var(--blue); }
+
+/* ABOUT */
+
+.about-box {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 35px;
+  align-items: center;
+}
+
+.glass {
+  background: rgba(17,24,39,.75);
+  border: 1px solid rgba(148,163,184,.17);
+  border-radius: 18px;
+  padding: 28px;
+  backdrop-filter: blur(15px);
+  transition: .3s;
+}
+
+.glass:hover {
+  border-color: #38bdf855;
+  transform: translateY(-4px);
+}
+
+.glass h3 {
+  font-size: 19px;
+  margin-bottom: 15px;
+  color: var(--blue);
+}
+
+.glass p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.stat {
+  background: #111827;
+  border: 1px solid #29374b;
+  padding: 22px;
+  border-radius: 13px;
+}
+
+.stat h3 {
+  color: var(--blue);
+  font-size: 25px;
+}
+
+.stat p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* SKILLS */
+
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 18px;
+}
+
+.skill-card h3 {
+  font-size: 16px;
+  margin-bottom: 18px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.tags span {
+  background: #17243a;
+  border: 1px solid #29415e;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 11px;
+  color: #bae6fd;
+}
+
+/* PROJECTS */
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 22px;
+}
+
+.project-card {
+  overflow: hidden;
+}
+
+.project-top {
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg,#0c4a6e,#312e81);
+  font-size: 43px;
+}
+
+.project-card h3 {
+  margin: 18px 0 10px;
+  color: var(--blue);
+}
+
+.project-card p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.project-tech {
+  margin-top: 16px;
+  color: #93c5fd;
+  font-size: 11px;
+}
+
+/* CERTIFICATES */
+
+.certificate-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 16px;
+}
+
+.certificate {
+  text-align: center;
+}
+
+.certificate .icon {
+  font-size: 32px;
+  margin-bottom: 15px;
+}
+
+.certificate h3 {
+  color: var(--blue);
+  font-size: 14px;
+  margin-bottom: 9px;
+}
+
+.certificate p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* SOCIAL */
+
+.social-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 15px;
+}
+
+.social-card {
+  text-align: center;
+}
+
+.social-card h3 {
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.social-card p {
+  font-size: 11px;
+  margin-bottom: 15px;
+}
+
+/* CONTACT */
+
+.contact-box {
+  max-width: 750px;
+  margin: auto;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.contact-info a {
+  color: #bae6fd;
+  font-size: 13px;
+}
+
+.contact-form {
+  display: grid;
+  gap: 15px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 15px;
+  background: #0c1423;
+  color: white;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  outline: none;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border-color: var(--blue);
+}
+
+.contact-form textarea {
+  min-height: 130px;
+  resize: vertical;
+}
+
+.contact-form button {
+  border: none;
+  width: fit-content;
+}
+
+/* FOOTER */
+
+footer {
+  border-top: 1px solid #263449;
+  padding: 25px 0;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+@media(max-width:850px) {
+  .menu { display: block; }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 75px;
+    left: 0;
+    width: 100%;
+    background: #0c1220;
+    padding: 25px;
+    flex-direction: column;
+    gap: 22px;
+    border-bottom: 1px solid #334155;
+  }
+
+  .nav-links.active { display: flex; }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+
+  .hero p { margin-left: auto; margin-right: auto; }
+  .buttons { justify-content: center; }
+
+  .photo-area { grid-row: 1; }
+
+  .photo-ring { width: 245px; }
+
+  .photo-label { right: 5%; }
+
+  .about-box { grid-template-columns: 1fr; }
+
+  .skill-grid { grid-template-columns: repeat(2,1fr); }
+
+  .certificate-grid { grid-template-columns: repeat(2,1fr); }
+
+  .social-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+@media(max-width:520px) {
+  .container { width: 90%; }
+
+  .hero h1 { font-size: 39px; }
+
+  .role { font-size: 17px; }
+
+  .project-grid { grid-template-columns: 1fr; }
+
+  .skill-grid { grid-template-columns: 1fr; }
+
+  section:not(.hero) { padding: 70px 0; }
+
+  .section-title h2 { font-size: 29px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="background glow1"></div>
+<div class="background glow2"></div>
+
+<!-- NAVBAR -->
+<header>
+  <nav class="navbar container">
+    <a href="#home" class="logo">ANAND<span>.DEV</span></a>
+
+    <button class="menu" id="menu" aria-label="Toggle menu">☰</button>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#social">Profiles</a></li>
+      <li><a href="#contact" class="hire">Hire Me ↗</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+<div class="container hero-content">
+
+  <div>
+    <div class="status">
+      <span class="dot"></span>
+      Available for Freelance Opportunities
+    </div>
+
+    <h1>Hi, I'm<br>
+      <span class="gradient">Anand Sa Dalabanjan</span>
+    </h1>
+
+    <div class="role">Freelance Developer | Fresher</div>
+
+    <p>
+      I build modern, responsive and user-friendly web applications.
+      Passionate about Full Stack Development, MERN Stack,
+      JavaScript and solving real-world problems through technology.
+    </p>
+
+    <div class="buttons">
+      <a href="#projects" class="btn primary">Explore Projects ↗</a>
+      <a href="#contact" class="btn secondary">Contact Me</a>
+    </div>
+  </div>
+
+  <div class="photo-area">
+    <div class="photo-ring">
+      <img src="WhatsApp Image 2026-12-03 at 10.02.23 PM.jpeg"
+           alt="Anand Sa Dalabanjan"
+           onerror="this.style.opacity='.15'">
+    </div>
+    <div class="photo-label">Full Stack Developer 💻</div>
+  </div>
+
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="container">
+  <div class="section-title">
+    <h2>About <span>Me</span></h2>
+    <p>Get to know more about me</p>
+  </div>
+
+  <div class="about-box">
+    <div class="glass">
+      <h3>Who Am I?</h3>
+      <p>
+        Hello! I'm Anand Sa Dalabanjan, a fresher and freelance
+        developer passionate about software development and
+        modern web technologies.
+        <br><br>
+        I enjoy developing practical applications, learning
+        new technologies and solving real-world problems.
+        My interests include MERN Stack, JavaScript, Java,
+        database management and responsive web development.
+        <br><br>
+        I am continuously improving my technical knowledge
+        through academic projects and hands-on practice.
+      </p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">
+        <h3>02+</h3>
+        <p>Academic Projects</p>
+      </div>
+      <div class="stat">
+        <h3>04</h3>
+        <p>Certificates</p>
+      </div>
+      <div class="stat">
+        <h3>MERN</h3>
+        <p>Development Stack</p>
+      </div>
+      <div class="stat">
+        <h3>100%</h3>
+        <p>Learning Mindset</p>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+<div class="container">
+  <div class="section-title">
+    <h2>Technical <span>Skills</span></h2>
+    <p>Technologies and tools I work with</p>
+  </div>
+
+  <div class="skill-grid">
+
+    <div class="glass skill-card">
+      <h3>⌨ Programming Languages</h3>
+      <div class="tags">
+        <span>HTML</span>
+        <span>JavaScript</span>
+        <span>Basic Python</span>
+        <span>Basic Java</span>
+        <span>TypeScript</span>
+      </div>
+    </div>
+
+    <div class="glass skill-card">
+      <h3>🌐 Web Technologies</h3>
+      <div class="tags">
+        <span>HTML5</span>
+        <span>CSS3</span>
+        <span>JavaScript</span>
+        <span>React.js</span>
+      </div>
+    </div>
+
+    <div class="glass skill-card">
+      <h3>⚙ Frameworks</h3>
+      <div class="tags">
+        <span>MERN Stack</span>
+        <span>Node.js</span>
+        <span>Express.js</span>
+        <span>Spring Boot</span>
+      </div>
+    </div>
+
+    <div class="glass skill-card">
+      <h3>🗄 Databases</h3>
+      <div class="tags">
+        <span>MongoDB</span>
+        <span>MySQL</span>
+      </div>
+    </div>
+
+    <div class="glass skill-card">
+      <h3>🖥 Server Technologies</h3>
+      <div class="tags">
+        <span>Apache Maven</span>
+        <span>Tomcat Server</span>
+      </div>
+    </div>
+
+    <div class="glass skill-card">
+      <h3>🛠 Development Tools</h3>
+      <div class="tags">
+        <span>GitHub</span>
+        <span>GitLab</span>
+        <span>Jira</span>
+        <span>VS Code</span>
+        <span>Eclipse</span>
+      </div>
+    </div>
+
+    <div class="glass skill-card">
+      <h3>💻 Operating Systems</h3>
+      <div class="tags">
+        <span>Windows</span>
+        <span>Ubuntu</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+<div class="container">
+  <div class="section-title">
+    <h2>My <span>Projects</span></h2>
+    <p>Academic projects and development experience</p>
+  </div>
+
+  <div class="project-grid">
+
+    <div class="glass project-card">
+      <div class="project-top">📝</div>
+      <div style="padding:22px">
+        <h3>Post Management System</h3>
+        <p><b>Academic Year: 2026–27</b></p>
+        <p>
+          A fifth-semester mini project developed using the
+          MERN framework. It demonstrates CRUD operations
+          to create, read, update and delete posts.
+        </p>
+        <div class="project-tech">
+          MongoDB | Express.js | React.js | Node.js
+        </div>
+      </div>
+    </div>
+
+    <div class="glass project-card">
+      <div class="project-top">👨‍💼</div>
+      <div style="padding:22px">
+        <h3>Employee Management System</h3>
+        <p><b>Academic Year: 2026–27</b></p>
+        <p>
+          A fifth-semester mini project developed using
+          the MERN stack, focusing on employee management
+          through a modern web application.
+        </p>
+        <div class="project-tech">
+          MongoDB | Express.js | React.js | Node.js
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- CERTIFICATES -->
+<section id="certificates">
+<div class="container">
+  <div class="section-title">
+    <h2>My <span>Certificates</span></h2>
+    <p>Courses and technical learning achievements</p>
+  </div>
+
+  <div class="certificate-grid">
+
+    <div class="glass certificate">
+      <div class="icon">🏆</div>
+      <h3>HTML5 The Language</h3>
+      <p>Infosys Springboard – OnWings</p>
+    </div>
+
+    <div class="glass certificate">
+      <div class="icon">🏆</div>
+      <h3>Node.js</h3>
+      <p>Infosys Springboard – OnWings</p>
+    </div>
+
+    <div class="glass certificate">
+      <div class="icon">🎓</div>
+      <h3>Full Stack Development</h3>
+      <p>Navitech</p>
+    </div>
+
+    <div class="glass certificate">
+      <div class="icon">🎓</div>
+      <h3>Data Analytics</h3>
+      <p>Navitech</p>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- SOCIAL PROFILES -->
+<section id="social">
+<div class="container">
+  <div class="section-title">
+    <h2>Social <span>Profiles</span></h2>
+    <p>Connect with me online</p>
+  </div>
+
+  <div class="social-grid">
+
+    <div class="glass social-card">
+      <h3>GitHub</h3>
+      <p>My code and repositories</p>
+      <a class="btn secondary"
+         href="https://github.com/ananddalabanjan"
+         target="_blank">Visit ↗</a>
+    </div>
+
+    <div class="glass social-card">
+      <h3>Codex</h3>
+      <p>My coding profile</p>
+      <a class="btn secondary"
+         href="https://codex.com/ananddalabanjan"
+         target="_blank">Visit ↗</a>
+    </div>
+
+    <div class="glass social-card">
+      <h3>LinkedIn</h3>
+      <p>Professional connection</p>
+      <a class="btn secondary"
+         href="https://linkedin.com/in/ananddalabanjan"
+         target="_blank">Connect ↗</a>
+    </div>
+
+    <div class="glass social-card">
+      <h3>LeetCode</h3>
+      <p>My coding practice</p>
+      <a class="btn secondary"
+         href="https://leetcode.com/ananddalabanjan"
+         target="_blank">Visit ↗</a>
+    </div>
+
+  </div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="container">
+  <div class="section-title">
+    <h2>Contact <span>Me</span></h2>
+    <p>Let's discuss your next project</p>
+  </div>
+
+  <div class="contact-box glass">
+
+    <div class="contact-info">
+      <a href="mailto:YOUR_EMAIL@gmail.com">📧 Email Me</a>
+      <a href="https://github.com/ananddalabanjan"
+         target="_blank">💻 GitHub</a>
+      <a href="https://linkedin.com/in/ananddalabanjan"
+         target="_blank">🔗 LinkedIn</a>
+    </div>
+
+    <form class="contact-form" id="contactForm">
+
+      <input type="text" id="name"
+             placeholder="Your Name" required>
+
+      <input type="email" id="email"
+             placeholder="Your Email" required>
+
+      <input type="text" id="subject"
+             placeholder="Subject" required>
+
+      <textarea id="message"
+                placeholder="Your Message..."
+                required></textarea>
+
+      <button class="btn primary" type="submit">
+        Send Message ↗
+      </button>
+
+    </form>
+  </div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> Anand Sa Dalabanjan.</p>
+    <p>Designed & Developed with ❤️ using HTML, CSS & JavaScript.</p>
+  </div>
+</footer>
+
+<script>
+
+// MOBILE NAVIGATION
+
+const menu = document.getElementById("menu");
+const navLinks = document.getElementById("navLinks");
+
+menu.addEventListener("click", () => {
+  navLinks.classList.toggle("active");
+  menu.textContent =
+    navLinks.classList.contains("active") ? "✕" : "☰";
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+  link.addEventListener("click", () => {
+    navLinks.classList.remove("active");
+    menu.textContent = "☰";
+  });
+});
+
+// CURRENT YEAR
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+// CONTACT FORM
+
+document.getElementById("contactForm")
+.addEventListener("submit", function(event) {
+
+  event.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const subject = document.getElementById("subject").value;
+  const message = document.getElementById("message").value;
+
+  // Replace with your actual email address
+  const myEmail = "YOUR_EMAIL@gmail.com";
+
+  const body =
+    "Name: " + name +
+    "\nEmail: " + email +
+    "\n\nMessage:\n" + message;
+
+  const mailURL =
+    "mailto:" + myEmail +
+    "?subject=" + encodeURIComponent(subject) +
+    "&body=" + encodeURIComponent(body);
+
+  window.location.href = mailURL;
+
+});
+
+</script>
+
+</body>
+</html>
